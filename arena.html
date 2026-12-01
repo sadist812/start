@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARENA | Cyber Club</title>
+  
+  <!-- ИКОНКА САЙТА (Геймпад) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -78,7 +82,7 @@
     section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
     .section-title { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 50px; text-align: center; }
 
-    /* ПРЕИМУЩЕСТВА (НОВЫЙ БЛОК) */
+    /* ПРЕИМУЩЕСТВА */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
     .feature-card {
       background: var(--bg-card); border: 1px solid var(--border-color);
@@ -89,7 +93,7 @@
     .feature-card h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin-top: 0; }
     .feature-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 
-    /* ГАЛЕРЕЯ С LIGHTBOX */
+    /* ГАЛЕРЕЯ С ЗАЩИТОЙ ОТ БЛОКИРОВЩИКОВ */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
     .gallery-item {
       height: 280px; border-radius: 16px; overflow: hidden;
@@ -97,15 +101,19 @@
       border: 1px solid var(--border-color); position: relative;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.6s; opacity: 0.85; }
+    /* Подложка с иконкой, если фото не загрузится */
+    .gallery-item::before {
+      content: '🎮'; position: absolute; font-size: 50px; opacity: 0.2; z-index: 0;
+    }
+    .gallery-item img { 
+      width: 100%; height: 100%; object-fit: cover; 
+      transition: transform 0.6s ease, opacity 0.6s; 
+      opacity: 0.85; position: relative; z-index: 1; 
+    }
     .gallery-item:hover img { transform: scale(1.08); opacity: 1; }
 
     /* Лайтбокс */
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px);
-      display: flex; justify-content: center; align-items: center; z-index: 3000;
-      opacity: 0; visibility: hidden; transition: 0.3s;
-    }
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 3000; opacity: 0; visibility: hidden; transition: 0.3s; }
     .lightbox.active { opacity: 1; visibility: visible; }
     .lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; box-shadow: 0 0 50px rgba(0,0,0,0.8); transform: scale(0.9); transition: 0.3s; }
     .lightbox.active img { transform: scale(1); }
@@ -199,7 +207,7 @@
     <button class="btn-main" onclick="openModal()">Забронировать место 🎮</button>
   </section>
 
-  <!-- ПРЕИМУЩЕСТВА (Почему мы?) -->
+  <!-- ПРЕИМУЩЕСТВА -->
   <section class="fade-in">
     <h2 class="section-title">Почему выбирают нас</h2>
     <div class="features-grid">
@@ -221,20 +229,24 @@
     </div>
   </section>
 
-  <!-- ГАЛЕРЕЯ С КЛИКОМ -->
+  <!-- ГАЛЕРЕЯ С ЗАЩИТОЙ -->
   <section id="gallery" class="fade-in">
     <h2 class="section-title">Атмосфера клуба</h2>
     <div class="gallery-grid">
-      <!-- Добавили onclick для открытия на весь экран -->
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Игровая зона" loading="lazy">
+      
+      <!-- Если картинка не загрузится (onerror), она скроется, и покажется зеленый фон с геймпадом -->
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Игровая зона" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/3945653/pexels-photo-3945653.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/3945653/pexels-photo-3945653.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Геймеры" loading="lazy">
+      
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800&auto=format&fit=crop" alt="Геймеры" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/2007647/pexels-photo-2007647.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/2007647/pexels-photo-2007647.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Киберспорт" loading="lazy">
+      
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" alt="Киберспорт" loading="lazy" onerror="this.style.display='none'">
       </div>
+
     </div>
   </section>
 
@@ -317,10 +329,10 @@
     <p>© 2026 ARENA Cyber Club. Все права защищены.</p>
   </footer>
 
-  <!-- ПЛАВАЮЩАЯ КНОПКА (Для мобильных) -->
+  <!-- ПЛАВАЮЩАЯ КНОПКА -->
   <button class="fab" onclick="openModal()">🎮</button>
 
-  <!-- ЛАЙТБОКС (Просмотр фото) -->
+  <!-- ЛАЙТБОКС -->
   <div class="lightbox" id="lightbox">
     <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
     <img src="" id="lightbox-img" alt="Просмотр">
@@ -351,7 +363,7 @@
   </div>
 
   <script>
-    // --- 1. МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ ---
+    // --- 1. МОДАЛЬНОЕ ОКНО ---
     const modal = document.getElementById('bookingModal');
     const zoneSelect = document.getElementById('zoneSelect');
 
@@ -368,7 +380,7 @@
       if (e.target === modal) closeModal();
     });
 
-    // --- 2. ЛАЙТБОКС (ГАЛЕРЕЯ) ---
+    // --- 2. ЛАЙТБОКС ---
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
