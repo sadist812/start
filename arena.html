@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARENA | Cyber Club</title>
-  
-  <!-- Иконка сайта -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -33,40 +30,25 @@
       overflow-x: hidden;
     }
 
-    /* СЛОЙ 1: Зеленое свечение (прожектор) */
     .bg-glow {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
-      z-index: -1;
-      pointer-events: none;
+      z-index: -1; pointer-events: none;
     }
 
-    /* СЛОЙ 2: Матрица */
     #matrix-canvas {
-      position: fixed; 
-      top: 0; left: 0; width: 100%; height: 100%; 
-      z-index: 0; /* Поднимаем выше черного фона */
-      opacity: 0.15; /* Делаем чуть заметнее */
-      pointer-events: none; /* Чтобы не мешала кликам */
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      z-index: 0; opacity: 0.15; pointer-events: none; 
     }
 
-    /* СЛОЙ 3: Весь контент (чтобы был выше фона) */
-    .nav-container, section, footer {
-      position: relative;
-      z-index: 2;
-    }
+    .nav-container, section, footer { position: relative; z-index: 2; }
 
-    /* ПАРЯЩАЯ ПЛАШКА НАВИГАЦИИ */
-    .nav-container {
-      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-      z-index: 1000; width: max-content; max-width: 95%;
-    }
+    /* НАВИГАЦИЯ */
+    .nav-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: max-content; max-width: 95%; }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 40px; background: rgba(18, 20, 25, 0.7);
-      backdrop-filter: blur(20px); border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px 40px; background: rgba(18, 20, 25, 0.7); backdrop-filter: blur(20px);
+      border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); gap: 40px;
     }
     .logo { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #fff; text-transform: uppercase; }
@@ -80,8 +62,12 @@
     .nav-login::after { display: none; }
     .nav-login:hover { background: var(--accent); color: #fff !important; box-shadow: 0 0 15px var(--accent-glow); }
 
-    /* ГЛАВНЫЙ ЭКРАН */
-    .hero { text-align: center; padding: 180px 20px 80px; display: flex; flex-direction: column; align-items: center; min-height: 80vh; justify-content: center; }
+    /* ГЛАВНЫЙ ЭКРАН С ФОНОВЫМ ФОТО */
+    .hero { 
+      text-align: center; padding: 180px 20px 80px; display: flex; flex-direction: column; align-items: center; min-height: 85vh; justify-content: center;
+      background: linear-gradient(rgba(10, 11, 14, 0.85), rgba(10, 11, 14, 0.95)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920&auto=format&fit=crop') center/cover;
+      position: relative;
+    }
     .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(45px, 8vw, 85px); font-weight: 900; margin: 0; line-height: 1.05; letter-spacing: -2px; color: #fff; animation: slideUp 0.8s ease-out forwards; opacity: 0; }
     .hero h1 span { color: var(--accent); text-shadow: 0 0 40px var(--accent-glow); }
     .hero p { font-size: 20px; color: var(--text-muted); max-width: 650px; margin: 25px 0 45px; line-height: 1.6; animation: slideUp 0.8s ease-out 0.2s forwards; opacity: 0; }
@@ -111,10 +97,10 @@
     .feature-card h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin-top: 0; }
     .feature-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 
-    /* ГАЛЕРЕЯ */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    /* ГАЛЕРЕЯ (6 ФОТО) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .gallery-item {
-      height: 280px; border-radius: 16px; overflow: hidden;
+      height: 250px; border-radius: 16px; overflow: hidden;
       background: linear-gradient(45deg, #121419, #1a2a22);
       border: 1px solid var(--border-color); position: relative;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -133,12 +119,7 @@
     /* КАК ЭТО РАБОТАЕТ */
     .steps-container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .step { flex: 1; min-width: 250px; text-align: center; position: relative; }
-    .step-num {
-      width: 60px; height: 60px; border-radius: 50%; background: rgba(16, 185, 129, 0.1);
-      border: 2px solid var(--accent); color: var(--accent); font-size: 24px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
+    .step-num { width: 60px; height: 60px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); border: 2px solid var(--accent); color: var(--accent); font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 0 20px var(--accent-glow); }
     .step h4 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin-bottom: 10px; }
     .step p { color: var(--text-muted); font-size: 15px; }
 
@@ -162,25 +143,47 @@
     .contact-info strong { color: #fff; }
     .map-container iframe { width: 100%; height: 100%; min-height: 350px; border: 0; filter: grayscale(100%) invert(90%) contrast(80%); }
 
-    /* МОДАЛЬНОЕ ОКНО */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 2000; }
+    /* СТИЛЬНОЕ МОДАЛЬНОЕ ОКНО */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 2000; }
     .modal-overlay.active { opacity: 1; visibility: visible; }
-    .modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px; width: 90%; max-width: 450px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.8); transform: translateY(30px); transition: transform 0.3s; }
+    .modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 40px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.8); transform: translateY(30px); transition: transform 0.3s; }
     .modal-overlay.active .modal-content { transform: translateY(0); }
     .close-modal { position: absolute; top: 20px; right: 20px; color: var(--text-muted); font-size: 28px; cursor: pointer; background: none; border: none; }
     .close-modal:hover { color: #fff; }
     .modal-content h3 { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 24px; margin-top: 0; }
     .modal-content p { text-align: center; color: var(--text-muted); font-size: 15px; margin-bottom: 25px; }
-    .modal-content input, .modal-content select { width: 100%; padding: 16px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 12px; color: #fff; font-size: 16px; margin-bottom: 15px; outline: none; }
-    .modal-content input:focus, .modal-content select:focus { border-color: var(--accent); }
-    ::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
-    .btn-submit { width: 100%; padding: 16px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
+    
+    .input-group { margin-bottom: 20px; }
+    .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    /* Красивые инпуты */
+    .modal-content input[type="text"], 
+    .modal-content input[type="tel"], 
+    .modal-content input[type="datetime-local"] { 
+      width: 100%; padding: 16px; background: rgba(10, 11, 14, 0.6); border: 1px solid var(--border-color); border-radius: 12px; color: #fff; font-size: 16px; outline: none; font-family: inherit; transition: 0.3s;
+      color-scheme: dark; /* Делает календарь темным */
+    }
+    .modal-content input:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(16,185,129,0.2); }
+
+    /* Кастомный выбор зоны */
+    .zone-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .zone-options input[type="radio"] { display: none; }
+    .zone-label {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 15px 10px; background: rgba(10,11,14,0.6); border: 1px solid var(--border-color);
+      border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: center;
+    }
+    .zone-label span { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .zone-label small { color: var(--text-muted); font-size: 12px; }
+    .zone-options input[type="radio"]:checked + .zone-label {
+      border-color: var(--accent); background: rgba(16,185,129,0.1); box-shadow: 0 0 15px rgba(16,185,129,0.2);
+    }
+
+    .btn-submit { width: 100%; padding: 18px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
     .btn-submit:hover { background: #059669; box-shadow: 0 0 20px var(--accent-glow); }
 
     /* ПЛАВАЮЩАЯ КНОПКА */
     .fab { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: none; align-items: center; justify-content: center; color: #fff; font-size: 24px; box-shadow: 0 5px 20px rgba(16, 185, 129, 0.5); z-index: 1000; cursor: pointer; border: none; transition: 0.3s; }
-    .fab:hover { transform: scale(1.1); }
-
     footer { text-align: center; padding: 40px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 15px; margin-top: 50px; }
 
     @media (max-width: 768px) {
@@ -190,14 +193,13 @@
       .contacts-wrapper { grid-template-columns: 1fr; }
       .steps-container { flex-direction: column; gap: 40px; }
       .fab { display: flex; } 
+      .zone-options { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Слой со свечением -->
   <div class="bg-glow"></div>
-  <!-- Слой с матрицей -->
   <canvas id="matrix-canvas"></canvas>
 
   <!-- НАВИГАЦИЯ -->
@@ -228,34 +230,31 @@
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
         <h3>Максимальный FPS</h3>
-        <p>Топовые видеокарты RTX 40-й серии и мониторы до 360Hz. Никаких фризов и лагов, только чистая победа.</p>
+        <p>Топовые видеокарты RTX 40-й серии и мониторы до 360Hz. Никаких фризов и лагов.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">👑</div>
         <h3>Комфорт премиум-класса</h3>
-        <p>Эргономичные кресла DXRacer, кондиционеры и звукоизоляция. Твой комфорт во время долгих сессий.</p>
+        <p>Эргономичные кресла DXRacer, кондиционеры и звукоизоляция. Комфорт во время долгих сессий.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🏆</div>
         <h3>Своя тусовка</h3>
-        <p>Еженедельные турниры, сквады и ламповая атмосфера. Здесь ты найдешь тиммейтов для рейтинга.</p>
+        <p>Еженедельные турниры, сквады и ламповая атмосфера. Здесь ты найдешь тиммейтов.</p>
       </div>
     </div>
   </section>
 
-  <!-- ГАЛЕРЕЯ -->
+  <!-- ГАЛЕРЕЯ (6 фото) -->
   <section id="gallery" class="fade-in">
     <h2 class="section-title">Атмосфера клуба</h2>
     <div class="gallery-grid">
-      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop')">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Игровая зона" loading="lazy" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop')">
-        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800&auto=format&fit=crop" alt="Геймеры" loading="lazy" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop')">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" alt="Киберспорт" loading="lazy" onerror="this.style.display='none'">
-      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" onerror="this.style.display='none'"></div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800" onerror="this.style.display='none'"></div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800" onerror="this.style.display='none'"></div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=800" onerror="this.style.display='none'"></div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=800" onerror="this.style.display='none'"></div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=1200')"><img src="https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=800" onerror="this.style.display='none'"></div>
     </div>
   </section>
 
@@ -263,21 +262,9 @@
   <section class="fade-in">
     <h2 class="section-title">Как это работает</h2>
     <div class="steps-container">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Выбери зону</h4>
-        <p>Ознакомься с тарифами и выбери идеальное место под свои задачи.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Забронируй</h4>
-        <p>Оставь заявку на сайте или позвони нам. Мы закрепим ПК за тобой.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Приходи играть</h4>
-        <p>Приходи в клуб, занимай место, заказывай напиток и врывайся в катку.</p>
-      </div>
+      <div class="step"><div class="step-num">1</div><h4>Выбери зону</h4><p>Ознакомься с тарифами и выбери идеальное место.</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Забронируй</h4><p>Оставь заявку на сайте или позвони нам.</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Приходи играть</h4><p>Приходи в клуб, занимай место и врывайся в катку.</p></div>
     </div>
   </section>
 
@@ -286,33 +273,18 @@
     <h2 class="section-title">Наши тарифы</h2>
     <div class="cards-container">
       <div class="card tilt">
-        <h3>Standard</h3>
-        <div class="price">150₽<span>/час</span></div>
-        <ul>
-          <li>Монитор 144Hz</li>
-          <li>RTX 3060</li>
-          <li>Механическая клавиатура</li>
-        </ul>
+        <h3>Standard</h3><div class="price">150₽<span>/час</span></div>
+        <ul><li>Монитор 144Hz</li><li>RTX 3060</li><li>Механическая клавиатура</li></ul>
         <button class="btn-card" onclick="openModal('standard')">Выбрать</button>
       </div>
       <div class="card vip tilt">
-        <h3>VIP Zone</h3>
-        <div class="price">250₽<span>/час</span></div>
-        <ul>
-          <li>Монитор 240Hz</li>
-          <li>RTX 4070 Ti</li>
-          <li>Напиток в подарок</li>
-        </ul>
+        <h3>VIP Zone</h3><div class="price">250₽<span>/час</span></div>
+        <ul><li>Монитор 240Hz</li><li>RTX 4070 Ti</li><li>Напиток в подарок</li></ul>
         <button class="btn-card" onclick="openModal('vip')">Выбрать</button>
       </div>
       <div class="card tilt">
-        <h3>PS5 Lounge</h3>
-        <div class="price">300₽<span>/час</span></div>
-        <ul>
-          <li>PlayStation 5</li>
-          <li>Телевизор 65" 4K</li>
-          <li>Диван на 4 человека</li>
-        </ul>
+        <h3>PS5 Lounge</h3><div class="price">300₽<span>/час</span></div>
+        <ul><li>PlayStation 5</li><li>Телевизор 65" 4K</li><li>Диван на 4 человека</li></ul>
         <button class="btn-card" onclick="openModal('ps5')">Выбрать</button>
       </div>
     </div>
@@ -334,11 +306,8 @@
     </div>
   </section>
 
-  <footer>
-    <p>© 2026 ARENA Cyber Club. Все права защищены.</p>
-  </footer>
+  <footer><p>© 2026 ARENA Cyber Club. Все права защищены.</p></footer>
 
-  <!-- ПЛАВАЮЩАЯ КНОПКА -->
   <button class="fab" onclick="openModal()">🎮</button>
 
   <!-- ЛАЙТБОКС -->
@@ -347,71 +316,74 @@
     <img src="" id="lightbox-img" alt="Просмотр">
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
+  <!-- НОВОЕ КРАСИВОЕ МОДАЛЬНОЕ ОКНО -->
   <div class="modal-overlay" id="bookingModal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal()">&times;</button>
       <h3>Бронирование</h3>
-      <p>Оставь данные, и мы закрепим за тобой место.</p>
+      <p>Заполни данные для доступа к терминалу.</p>
       
       <form onsubmit="event.preventDefault(); closeModal(); alert('Заявка отправлена! Мы свяжемся с вами.');">
-        <input type="text" placeholder="Твое имя" required>
-        <input type="tel" placeholder="Номер телефона" required>
         
-        <select id="zoneSelect" required>
-          <option value="" disabled selected>Выберите зону</option>
-          <option value="standard">Standard (150₽/ч)</option>
-          <option value="vip">VIP Zone (250₽/ч)</option>
-          <option value="ps5">PS5 Lounge (300₽/ч)</option>
-        </select>
+        <div class="input-group">
+          <label>Твое имя / Никнейм</label>
+          <input type="text" placeholder="Например: Sadist" required>
+        </div>
 
-        <input type="datetime-local" required>
+        <div class="input-group">
+          <label>Номер телефона</label>
+          <input type="tel" placeholder="+7 (999) 000-00-00" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Выбери зону</label>
+          <div class="zone-options">
+            <input type="radio" name="zone" id="z1" value="standard">
+            <label for="z1" class="zone-label"><span>Standard</span><small>150₽/ч</small></label>
+            
+            <input type="radio" name="zone" id="z2" value="vip">
+            <label for="z2" class="zone-label"><span>VIP</span><small>250₽/ч</small></label>
+            
+            <input type="radio" name="zone" id="z3" value="ps5">
+            <label for="z3" class="zone-label"><span>PS5</span><small>300₽/ч</small></label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Дата и время</label>
+          <input type="datetime-local" required>
+        </div>
+
         <button type="submit" class="btn-submit">Отправить заявку</button>
       </form>
     </div>
   </div>
 
   <script>
-    // --- 1. МОДАЛЬНОЕ ОКНО ---
+    // МОДАЛЬНОЕ ОКНО
     const modal = document.getElementById('bookingModal');
-    const zoneSelect = document.getElementById('zoneSelect');
-
     function openModal(zone = '') {
-      if(zone) zoneSelect.value = zone;
       modal.classList.add('active');
+      if(zone) {
+        const radio = document.querySelector(`input[value="${zone}"]`);
+        if(radio) radio.checked = true;
+      }
     }
+    function closeModal() { modal.classList.remove('active'); }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-    function closeModal() {
-      modal.classList.remove('active');
-    }
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    // --- 2. ЛАЙТБОКС ---
+    // ЛАЙТБОКС
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-
-    function openLightbox(imageSrc) {
-      lightboxImg.src = imageSrc;
-      lightbox.classList.add('active');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('active');
-    }
-
+    function openLightbox(imageSrc) { lightboxImg.src = imageSrc; lightbox.classList.add('active'); }
+    function closeLightbox() { lightbox.classList.remove('active'); }
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.className === 'close-lightbox') {
-        closeLightbox();
-      }
+      if (e.target === lightbox || e.target.className === 'close-lightbox') closeLightbox();
     });
 
-    // --- 3. НАВИГАЦИЯ ПРИ СКРОЛЛЕ ---
+    // СКРОЛЛ НАВИГАЦИИ
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('nav a:not(.nav-login)');
-
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(section => {
@@ -424,12 +396,10 @@
       });
     });
 
-    // --- 4. МАТРИЧНЫЙ ФОН ---
+    // МАТРИЦА
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     const fontSize = 16;
     const columns = canvas.width / fontSize;
@@ -449,10 +419,7 @@
       }
     }
     setInterval(drawMatrix, 60);
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
   </script>
 </body>
 </html>
