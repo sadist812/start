@@ -56,7 +56,6 @@
       padding: 15px 30px; background: rgba(18, 20, 25, 0.8); backdrop-filter: blur(20px);
       border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); width: 100%; max-width: 900px;
-      transition: all 0.3s ease;
     }
     .logo { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: #fff; }
     .logo span { color: var(--accent); }
@@ -66,15 +65,15 @@
     .nav-login { color: var(--accent) !important; border: 1px solid var(--accent); padding: 8px 20px; border-radius: 20px; font-weight: 600 !important; transition: all 0.3s; }
     .nav-login:hover { background: var(--accent); color: #fff !important; box-shadow: 0 0 15px var(--accent-glow); transform: translateY(-2px); }
 
-    /* ГЛАВНЫЙ ЭКРАН (ЯРКОЕ ФОТО + АНИМАЦИЯ) */
+    /* ГЛАВНЫЙ ЭКРАН */
     .hero { 
       text-align: center; padding: 180px 20px 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh;
       position: relative; overflow: hidden;
     }
-    /* Анимация зума для фонового фото */
     .hero::before {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(10, 11, 14, 0.4), var(--bg-main)), url('https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
+      /* Используем надежную ссылку Unsplash */
+      background: linear-gradient(to bottom, rgba(10, 11, 14, 0.4), var(--bg-main)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
       z-index: -1; animation: zoomBg 20s infinite alternate;
     }
     @keyframes zoomBg { from { transform: scale(1); } to { transform: scale(1.1); } }
@@ -96,24 +95,27 @@
     section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
     .section-title { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 40px; text-align: center; }
 
-    /* ПРЕИМУЩЕСТВА (С АНИМАЦИЕЙ) */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px 30px; text-align: center; transition: all 0.4s ease; }
-    .feature-card:hover { border-color: var(--accent); transform: translateY(-10px) scale(1.02); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1); }
-    .feature-icon { font-size: 40px; margin-bottom: 20px; transition: transform 0.3s; }
-    .feature-card:hover .feature-icon { transform: scale(1.2) rotate(5deg); }
-    .feature-card h3 { font-size: 20px; margin-bottom: 15px; }
-    .feature-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
-
-    /* ГАЛЕРЕЯ */
+    /* ГАЛЕРЕЯ (С ЗАЩИТОЙ ОТ БЛОКИРОВЩИКОВ) */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    
     .gallery-item {
-      height: 250px; border-radius: 16px; overflow: hidden; background: var(--bg-card);
+      height: 250px; border-radius: 16px; overflow: hidden; 
+      background: linear-gradient(45deg, #121419, #1a2a22); /* Подложка, если фото заблокируют */
       border: 1px solid var(--border-color); position: relative; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .gallery-item::before { content: '🎮'; position: absolute; font-size: 50px; opacity: 0.2; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); opacity: 0.9; position: relative; z-index: 1; }
+    
+    /* Красивая иконка на случай, если картинки нет */
+    .gallery-item::before { 
+      content: '🎮'; position: absolute; font-size: 60px; opacity: 0.2; z-index: 0; 
+    }
+    
+    .gallery-item img { 
+      width: 100%; height: 100%; object-fit: cover; 
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.6s; 
+      opacity: 0.9; position: relative; z-index: 1; 
+    }
+    
     .gallery-item:hover img { transform: scale(1.15); opacity: 1; }
 
     /* ЛАЙТБОКС */
@@ -163,7 +165,7 @@
     }
     .modal-content input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(16,185,129,0.2); }
 
-    /* ИСПРАВЛЕННЫЙ ВЫБОР ЗОНЫ (СПИСКОМ, А НЕ КВАДРАТАМИ) */
+    /* ВЫБОР ЗОНЫ */
     .zone-options { display: flex; flex-direction: column; gap: 10px; }
     .zone-options input[type="radio"] { display: none; }
     .zone-label { 
@@ -218,29 +220,35 @@
     <button class="btn-main" onclick="openModal()">Забронировать место 🎮</button>
   </section>
 
-  <!-- Блоки с классом reveal для анимации скролла -->
   <section id="gallery" class="reveal">
     <h2 class="section-title">Атмосфера клуба</h2>
     <div class="gallery-grid">
-      <!-- Надежные Pexels ссылки -->
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/3945653/pexels-photo-3945653.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/3945653/pexels-photo-3945653.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+      
+      <!-- ДОБАВЛЕН onerror: Если картинка заблокирована, она скроется, покажется фон с геймпадом -->
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/2007647/pexels-photo-2007647.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/2007647/pexels-photo-2007647.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+      
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+      
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="gallery-item" onclick="openLightbox('https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=1200')">
-        <img src="https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" onerror="this.style.display='none'">
+
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=1200&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=800&auto=format&fit=crop" loading="lazy" onerror="this.style.display='none'">
       </div>
+      
     </div>
   </section>
 
@@ -289,7 +297,6 @@
     <img src="" id="lightbox-img" alt="Просмотр">
   </div>
 
-  <!-- ОБНОВЛЕННОЕ ОКНО БРОНИРОВАНИЯ -->
   <div class="modal-overlay" id="bookingModal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal()">&times;</button>
@@ -329,22 +336,20 @@
   </div>
 
   <script>
-    // --- 1. АНИМАЦИИ ПРИ СКРОЛЛЕ ---
     function reveal() {
       var reveals = document.querySelectorAll(".reveal");
       for (var i = 0; i < reveals.length; i++) {
         var windowHeight = window.innerHeight;
         var elementTop = reveals[i].getBoundingClientRect().top;
-        var elementVisible = 100; // Появление за 100px до конца экрана
+        var elementVisible = 100;
         if (elementTop < windowHeight - elementVisible) {
           reveals[i].classList.add("active");
         }
       }
     }
     window.addEventListener("scroll", reveal);
-    reveal(); // Проверяем при загрузке
+    reveal();
 
-    // --- 2. МОДАЛЬНОЕ ОКНО ---
     const modal = document.getElementById('bookingModal');
     function openModal(zone = '') {
       modal.classList.add('active');
@@ -353,14 +358,12 @@
     function closeModal() { modal.classList.remove('active'); }
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-    // --- 3. ЛАЙТБОКС ---
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('active'); }
     function closeLightbox() { lightbox.classList.remove('active'); }
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target.className === 'close-lightbox') closeLightbox(); });
 
-    // --- 4. МАТРИЧНЫЙ ФОН ---
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
