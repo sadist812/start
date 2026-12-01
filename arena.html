@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARENA | Cyber Club</title>
   
-  <!-- ИКОНКА САЙТА (Геймпад) -->
+  <!-- Иконка сайта -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,12 +31,30 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
-      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
-      background-repeat: no-repeat;
     }
 
+    /* СЛОЙ 1: Зеленое свечение (прожектор) */
+    .bg-glow {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* СЛОЙ 2: Матрица */
     #matrix-canvas {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.05; 
+      position: fixed; 
+      top: 0; left: 0; width: 100%; height: 100%; 
+      z-index: 0; /* Поднимаем выше черного фона */
+      opacity: 0.15; /* Делаем чуть заметнее */
+      pointer-events: none; /* Чтобы не мешала кликам */
+    }
+
+    /* СЛОЙ 3: Весь контент (чтобы был выше фона) */
+    .nav-container, section, footer {
+      position: relative;
+      z-index: 2;
     }
 
     /* ПАРЯЩАЯ ПЛАШКА НАВИГАЦИИ */
@@ -93,7 +111,7 @@
     .feature-card h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin-top: 0; }
     .feature-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 
-    /* ГАЛЕРЕЯ С ЗАЩИТОЙ ОТ БЛОКИРОВЩИКОВ */
+    /* ГАЛЕРЕЯ */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
     .gallery-item {
       height: 280px; border-radius: 16px; overflow: hidden;
@@ -101,15 +119,8 @@
       border: 1px solid var(--border-color); position: relative;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    /* Подложка с иконкой, если фото не загрузится */
-    .gallery-item::before {
-      content: '🎮'; position: absolute; font-size: 50px; opacity: 0.2; z-index: 0;
-    }
-    .gallery-item img { 
-      width: 100%; height: 100%; object-fit: cover; 
-      transition: transform 0.6s ease, opacity 0.6s; 
-      opacity: 0.85; position: relative; z-index: 1; 
-    }
+    .gallery-item::before { content: '🎮'; position: absolute; font-size: 50px; opacity: 0.2; z-index: 0; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.6s; opacity: 0.85; position: relative; z-index: 1; }
     .gallery-item:hover img { transform: scale(1.08); opacity: 1; }
 
     /* Лайтбокс */
@@ -166,7 +177,7 @@
     .btn-submit { width: 100%; padding: 16px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
     .btn-submit:hover { background: #059669; box-shadow: 0 0 20px var(--accent-glow); }
 
-    /* ПЛАВАЮЩАЯ КНОПКА ДЛЯ МОБИЛЬНЫХ */
+    /* ПЛАВАЮЩАЯ КНОПКА */
     .fab { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: none; align-items: center; justify-content: center; color: #fff; font-size: 24px; box-shadow: 0 5px 20px rgba(16, 185, 129, 0.5); z-index: 1000; cursor: pointer; border: none; transition: 0.3s; }
     .fab:hover { transform: scale(1.1); }
 
@@ -178,12 +189,15 @@
       .hero { padding-top: 250px; }
       .contacts-wrapper { grid-template-columns: 1fr; }
       .steps-container { flex-direction: column; gap: 40px; }
-      .fab { display: flex; } /* Включаем плавающую кнопку на мобилках */
+      .fab { display: flex; } 
     }
   </style>
 </head>
 <body>
 
+  <!-- Слой со свечением -->
+  <div class="bg-glow"></div>
+  <!-- Слой с матрицей -->
   <canvas id="matrix-canvas"></canvas>
 
   <!-- НАВИГАЦИЯ -->
@@ -229,24 +243,19 @@
     </div>
   </section>
 
-  <!-- ГАЛЕРЕЯ С ЗАЩИТОЙ -->
+  <!-- ГАЛЕРЕЯ -->
   <section id="gallery" class="fade-in">
     <h2 class="section-title">Атмосфера клуба</h2>
     <div class="gallery-grid">
-      
-      <!-- Если картинка не загрузится (onerror), она скроется, и покажется зеленый фон с геймпадом -->
       <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop')">
         <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Игровая зона" loading="lazy" onerror="this.style.display='none'">
       </div>
-      
       <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop')">
         <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800&auto=format&fit=crop" alt="Геймеры" loading="lazy" onerror="this.style.display='none'">
       </div>
-      
       <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop')">
         <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" alt="Киберспорт" loading="lazy" onerror="this.style.display='none'">
       </div>
-
     </div>
   </section>
 
